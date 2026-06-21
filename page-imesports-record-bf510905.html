@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>im电竞 · 站点介绍与信息说明</title>
+    <style>
+        /* ===== 全局重置 & 基调 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f3f6;
+            color: #2e353b;
+            line-height: 1.6;
+            padding: 2rem 1.25rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-wrap {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ===== 顶端标识 ===== */
+        .site-label {
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #d9dee3;
+            padding-bottom: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            color: #5e6e7e;
+        }
+
+        .site-label span {
+            background: #e6ebf0;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 500;
+            color: #1d2b36;
+        }
+
+        /* ===== Hero 区 ===== */
+        .hero {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.04);
+            padding: 2.5rem 2.8rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #e4e9ef;
+            transition: box-shadow 0.15s;
+        }
+
+        .hero h1 {
+            font-size: 2.1rem;
+            font-weight: 550;
+            letter-spacing: -0.3px;
+            color: #1f2a33;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 75%;
+            color: #3f4d5a;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 1.8rem 1.5rem; }
+            .hero h1 { font-size: 1.7rem; }
+            .hero p { max-width: 100%; }
+        }
+
+        /* ===== 说明卡片网格 ===== */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6rem;
+            margin-bottom: 2.2rem;
+        }
+
+        @media (max-width: 720px) {
+            .grid-2col { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem 2rem;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02), 0 0 0 1px rgba(0,0,0,0.01);
+            transition: transform 0.1s ease, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.04), 0 0 0 1px #d0d7de;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 530;
+            margin-bottom: 1rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid #e9edf3;
+            display: inline-block;
+            color: #1c2a36;
+        }
+
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #3a4856;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding: 0.4rem 0 0.4rem 1.2rem;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            color: #7c8b9b;
+        }
+
+        .inline-link {
+            color: #1f6390;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b0c4d6;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .inline-link:hover {
+            color: #0b3b5c;
+            border-bottom: 1px solid #1f6390;
+        }
+
+        /* ===== 提示区块 ===== */
+        .notice-panel {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.6rem 2rem 1.8rem;
+            margin-bottom: 2.2rem;
+            border-left: 4px solid #8f9eac;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #e2e7ee;
+        }
+
+        .notice-panel h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 520;
+            font-size: 1rem;
+            color: #33424f;
+            margin-bottom: 0.7rem;
+        }
+
+        .notice-panel p {
+            font-size: 0.93rem;
+            color: #3b4959;
+            margin-bottom: 0.3rem;
+        }
+
+        .notice-panel small {
+            display: block;
+            margin-top: 0.6rem;
+            color: #6d7d8b;
+            font-size: 0.85rem;
+        }
+
+        /* ===== 相关信息区 (FAQ 概要) ===== */
+        .info-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            margin-bottom: 2rem;
+        }
+
+        .info-section h2 {
+            font-weight: 520;
+            font-size: 1.4rem;
+            color: #1a2936;
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 540;
+            font-size: 0.98rem;
+            margin-bottom: 0.2rem;
+            color: #20303e;
+        }
+
+        .faq-item p {
+            font-size: 0.92rem;
+            color: #3a4859;
+            margin-left: 0.2rem;
+        }
+
+        /* ===== 页脚 ===== */
+        .page-footer {
+            border-top: 1px solid #dbe0e7;
+            padding-top: 1.2rem;
+            margin-top: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #607080;
+        }
+
+        .page-footer a {
+            color: #3f5e7a;
+            text-decoration: none;
+            border-bottom: 1px dotted #bcc8d6;
+        }
+
+        .page-footer a:hover {
+            border-bottom: 1px solid #3f5e7a;
+        }
+
+        /* ===== 响应式微调 ===== */
+        @media (max-width: 480px) {
+            body { padding: 1.25rem 0.8rem; }
+            .info-section { padding: 1.4rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- 站点标记 -->
+    <div class="site-label">
+        <span>知识库</span> · 站点介绍 & 可信说明
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>关于 im电竞 · 信息索引</h1>
+        <p>本页汇集了与 im电竞 相关的基础介绍、使用参考及常见说明，帮助浏览者更清晰地了解平台背景与内容结构。</p>
+    </div>
+
+    <!-- 核心说明区：两列卡片 -->
+    <div class="grid-2col">
+        <div class="card">
+            <h3>站点概览</h3>
+            <p><a href="https://page-imesports.com" class="inline-link">im电竞</a> 是一个专注于数字竞技与互动体验的信息聚合平台。页面内容围绕赛事动态、玩法说明以及社区参考展开，力求提供有条理的资料整理。平台不涉及任何形式的现金交易或下注引导，仅做资讯展示与知识梳理。</p>
+        </div>
+        <div class="card">
+            <h3>内容方向</h3>
+            <ul>
+                <li>常见项目介绍与基本规则说明</li>
+                <li>赛事日程与比分结果汇总</li>
+                <li>平台功能模块及操作提示</li>
+                <li>用户讨论及反馈摘要</li>
+            </ul>
+            <p style="margin-top: 0.8rem;">所有内容均来自公开信息或用户共享，页面会定期核对并更新。</p>
+        </div>
+    </div>
+
+    <!-- 提示区 -->
+    <div class="notice-panel">
+        <h4>📋 使用提示</h4>
+        <p>本页面为独立介绍页，并非 im电竞 的唯一入口。若希望直接浏览主站内容，可在浏览器中访问 <a href="https://page-imesports.com" class="inline-link">im电竞</a> 相关域名。建议优先阅读各分区的说明文字，以对整体结构建立基本了解。</p>
+        <p>本说明页不收集任何个人信息，也不设置自动跳转或外部脚本。</p>
+        <small>版本参考 · 2025-03</small>
+    </div>
+
+    <!-- 相关信息区：FAQ 摘要 -->
+    <div class="info-section">
+        <h2>常见问题概要</h2>
+
+        <div class="faq-item">
+            <strong>im电竞 主要提供哪些信息？</strong>
+            <p>平台围绕数字竞技领域整理内容，包含项目介绍、赛事数据、功能说明以及社区讨论摘要，属于知识整理型站点。不包含金融、赌博或违法信息。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>内容的可信度如何？</strong>
+            <p>站点内容多来源于公开可查的资料及用户反馈，会标注引用来源（若适用）。但建议浏览者结合多方渠道交叉验证，本页不保证信息的绝对完整或实时性。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>是否有下载或注册要求？</strong>
+            <p>本介绍页不要求用户注册或下载任何程序。主站部分功能可能需要账号，但属平台自主管理范畴，与本说明页无关。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>如何反馈或提出建议？</strong>
+            <p>目前可通过页面底部的联系渠道（若有）留言。对于内容错误或过时信息，欢迎指出，我们会在后续更新中调整。</p>
+        </div>
+    </div>
+
+    <!-- 额外提示：关于链接自然嵌入 -->
+    <div style="background: #f8faff; border-radius: 20px; padding: 1rem 1.8rem; margin-bottom: 2rem; border: 1px solid #dde3ec; font-size: 0.93rem; color: #304050;">
+        <p>🔗 若希望直接访问主站资源，可点击 <a href="https://page-imesports.com" class="inline-link">im电竞</a> 链接。本介绍页内容完全独立，仅做知识索引用途。</p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="page-footer">
+        <span>© 介绍页 · 非官方版本</span>
+        <span>
+            <a href="https://page-imesports.com" style="font-weight: 500;">im电竞</a> · 仅供信息参考
+        </span>
+    </div>
+
+</div>
+</body>
+</html>
